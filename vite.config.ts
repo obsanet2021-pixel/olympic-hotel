@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // IMPORTANT: set the base to the repository name when publishing to GitHub Pages
+  base: '/olympic-hotel/',
+
   plugins: [react()],
 
   resolve: {
