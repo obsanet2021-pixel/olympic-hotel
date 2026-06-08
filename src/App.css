@@ -1,0 +1,120 @@
+/* ─── App-level layout ─── */
+
+/* Ensure full viewport height on the root */
+#root {
+  min-height: 100vh;
+  isolation: isolate; /* new stacking context — keeps z-index sane */
+}
+
+/* ─── Page transition wrapper (add class "page-enter" on route change) ─── */
+.page-enter {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+/* ─── Section spacing utility ─── */
+.section-padding {
+  padding-top: 6rem;    /* 96px */
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* ─── Section label (the small ALL-CAPS gold label above headings) ─── */
+.section-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.625rem;   /* 10px */
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #c9a84c;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* ─── Section heading ─── */
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: white;
+  line-height: 1.1;
+}
+
+.section-heading strong {
+  font-weight: 700;
+}
+
+/* ─── Gold button ─── */
+.btn-gold {
+  display: inline-block;
+  background: #c9a84c;
+  color: #0a0a0a;
+  padding: 0.875rem 2.5rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.btn-gold:hover {
+  background: #e8c56a;
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* ─── Outline button ─── */
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #c9a84c;
+  color: #c9a84c;
+  padding: 0.875rem 2.5rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  background: transparent;
+  outline: none;
+}
+
+.btn-outline-gold:hover {
+  background: #c9a84c;
+  color: #0a0a0a;
+}
+
+/* ─── Card base ─── */
+.card-dark {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+.card-dark:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+/* ─── Overlay gradient helpers ─── */
+.overlay-bottom {
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+}
+
+.overlay-full {
+  background: rgba(0, 0, 0, 0.5);
+}

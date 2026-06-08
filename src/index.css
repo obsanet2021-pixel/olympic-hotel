@@ -1,0 +1,194 @@
+/* ─── Google Fonts must come BEFORE tailwind directives ─── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─── */
+:root {
+  --gold:          #c9a84c;
+  --gold-light:    #e8c56a;
+  --gold-dim:      rgba(201, 168, 76, 0.15);
+  --dark:          #0a0a0a;
+  --dark-2:        #111111;
+  --dark-3:        #050505;
+  --text-muted:    rgba(255, 255, 255, 0.4);
+  --text-subtle:   rgba(255, 255, 255, 0.7);
+
+  /* shadcn/ui tokens — dark theme */
+  --background:            222.2 84% 4.9%;
+  --foreground:            210 40% 98%;
+  --card:                  222.2 84% 4.9%;
+  --card-foreground:       210 40% 98%;
+  --popover:               222.2 84% 4.9%;
+  --popover-foreground:    210 40% 98%;
+  --primary:               210 40% 98%;
+  --primary-foreground:    222.2 47.4% 11.2%;
+  --secondary:             217.2 32.6% 17.5%;
+  --secondary-foreground:  210 40% 98%;
+  --muted:                 217.2 32.6% 17.5%;
+  --muted-foreground:      215 20.2% 65.1%;
+  --accent:                217.2 32.6% 17.5%;
+  --accent-foreground:     210 40% 98%;
+  --destructive:           0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border:                217.2 32.6% 17.5%;
+  --input:                 217.2 32.6% 17.5%;
+  --ring:                  212.7 26.8% 83.9%;
+  --radius:                0rem; /* Sharp corners — no rounded look */
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--dark);
+  color: white;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: var(--dark); }
+::-webkit-scrollbar-thumb  { background: rgba(201, 168, 76, 0.25); }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── Text Selection ─── */
+::selection {
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--gold);
+}
+
+/* ─── Focus Ring ─── */
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ─── Images ─── */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─── Links ─── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes slowZoom {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── Utility Animation Classes ─── */
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.animate-slowZoom {
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* ─── Skeleton Loading ─── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Gold Gradient Text ─── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Section Divider ─── */
+.divider-gold {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  display: block;
+}
+
+/* ─── Input: date color-scheme fix for dark backgrounds ─── */
+input[type="date"],
+input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+/* ─── Smooth image fade-in on load ─── */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Print: hide nav and interactive elements ─── */
+@media print {
+  nav, button, .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
