@@ -46,7 +46,7 @@ export function Amenities() {
             </p>
 
             <div className="grid grid-cols-2 gap-4">
-              {hotelData.amenities.map((amenity, i) => (
+              {hotelData.amenities.map((amenity) => (
                 <div
                   key={amenity.label}
                   className="group flex items-center gap-4 p-4 border border-white/10 hover:border-[#c9a84c]/40 hover:bg-[#c9a84c]/5 transition-all duration-300 cursor-default"
