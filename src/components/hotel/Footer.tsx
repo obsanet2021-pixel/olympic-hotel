@@ -44,7 +44,7 @@ export function Footer() {
           <p className="text-white/15 text-xs tracking-widest">
             &copy; {CURRENT_YEAR} {hotelData.name}. All rights reserved. {hotelData.location}. Designed by{" "}
             <a
-              href="https://www.officialcloverdigital.com"
+              href="https://officialcloverdigital.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#c9a84c] hover:text-white transition-colors"
